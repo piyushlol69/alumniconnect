@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Nexus | Your University Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --primary-color: #0a2351;
+            /* Deep Blue */
+            --primary-darker: #071a3d;
+            /* Darker Blue */
+            --secondary-color: #d4a017;
+            /* Gold */
+            --secondary-light: #fcc200;
+            /* Lighter Gold */
+            --light-gray: #f4f7f6;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: none;
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            background-size: 200% auto;
+            /* ✨ NEW: Gradient background */
+            background-image: linear-gradient(to right, var(--secondary-color) 0%, var(--secondary-light) 51%, var(--secondary-color) 100%);
+        }
+
+        .btn:hover {
+            /* ✨ NEW: Gradient slide effect on hover */
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* ------------------------- */
+        /* --- HEADER ALIGNMENT --- */
+        /* ------------------------- */
+        .navbar {
+            padding: 1.5rem 0;
+            /* Padding moved to container for alignment */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ✨ NEW: Flex properties moved here for proper alignment */
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            /* Vertically align items */
+        }
+
+        .navbar .nav-links li {
+            margin-left: 2.5rem;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            /* ✨ NEW: Enhanced gradient overlay */
+            background: linear-gradient(to right, rgba(10, 35, 81, 0.9), rgba(28, 66, 148, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            font-weight: 300;
+        }
+
+        /* Features Section */
+        #features {
+            background: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.2);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            /* ✨ NEW: Gradient fill for icons */
+            background: linear-gradient(45deg, var(--secondary-color), var(--secondary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* The line causing the warning has been removed */
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .event-content a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Spotlight Section */
+        #spotlight {
+            background: var(--light-gray);
+        }
+
+        .spotlight-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .spotlight-img {
+            flex-basis: 40%;
+        }
+
+        .spotlight-img img {
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(10, 35, 81, 0.2);
+        }
+
+        .spotlight-text {
+            flex-basis: 60%;
+        }
+
+        .spotlight-text blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #444;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .spotlight-text .author {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .spotlight-text .author-title {
+            font-weight: 400;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            /* ✨ NEW: Gradient background for footer */
+            background: linear-gradient(180deg, var(--primary-darker), var(--primary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            max-width: 500px;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a4a8a;
+            width: 100%;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+            .navbar .nav-links {
+                display: none;
+                /* Simple hiding for prototype */
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spotlight-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .spotlight-text blockquote {
+                border-left: none;
+                padding-left: 0;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .footer {
+            background-color: #0a2351;
+            /* Deep blue */
+            color: #ddd;
+            padding: 3rem 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #fcc200;
+            /* Gold highlight */
+        }
+
+        .footer-column ul li i {
+            margin-right: 8px;
+            color: #fcc200;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        #success-stories {
+            background: #e8f2ff;
+            /* Light blue */
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        #success-stories h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #0a2351;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-icon .fa-medal {
+            color: #f1c40f;
+        }
+
+        .story-icon .fa-chart-line {
+            color: #2ecc71;
+        }
+
+        .story-icon .fa-rocket {
+            color: #e74c3c;
+        }
+
+        .story-card h3 {
+            margin-bottom: 0.5rem;
+            color: #0a2351;
+            font-weight: 600;
+        }
+
+        .story-card .role {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .story-card blockquote {
+            font-style: italic;
+            color: #444;
+            line-height: 1.5;
+        }
+    </style>
+
+    <style>
+  .footer {
+    background: #1d2733; /* dark background */
+    color: #fff;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-section {
+    flex: 1 1 200px;
+    margin: 15px;
+  }
+
+  .footer-section h4 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+  }
+
+  .footer-section ul li a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Alumni Nexus</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#spotlight">Spotlight</a></li>
+                <li><a href="#">Directory</a></li>
+                <li><a href="#" class="btn btn-secondary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Stay Connected. Make an Impact.</h1>
+            <p>Your journey with us doesn't end at graduation. Reconnect with peers, mentor the next generation, and
+                rediscover your community.</p>
+            <a href="#" class="btn">Join The Network</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="features">
+            <div class="container">
+                <h2>A Powerful Platform for Our Alumni</h2>
+                <p class="section-subtitle">Everything you need to stay engaged and leverage the power of your alumni
+                    network, all in one place.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h3>Connect & Network</h3>
+                        <p>Find old friends and make new connections through our exclusive alumni directory. Search by
+                            name, class, industry, or location.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Grow Your Career</h3>
+                        <p>Access mentorship programs, job boards, and professional development events designed to help
+                            you succeed.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3>Give Back</h3>
+                        <p>Discover meaningful ways to contribute, from mentoring students and volunteering at events to
+                            supporting scholarships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events">
+            <div class="container">
+                <h2>Upcoming Events</h2>
+                <p class="section-subtitle">Join us for a variety of events designed to bring our community together,
+                    both online and in person.</p>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <img src="https://mondo.com/wp-content/smush-webp/2023/09/proven-tips-get-the-most-out-of-business-networking-events-2023-768x403.jpg.webp"
+                            alt="Networking event">
+                        <div class="event-content">
+                            <p class="event-date">October 25, 2025</p>
+                            <h3>Annual Alumni Homecoming</h3>
+                            <p>Reconnect with classmates on campus for a day of fun, food, and memories.</p>
+                            <a href="#">Learn More &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <img src="https://www.feedough.com/wp-content/uploads/2020/02/webinar.png" alt="Webinar">
+                        <div class="event-content">
+                            <p class="event-date">November 12, 2025</p>
+                            <h3>Webinar: AI in the Workplace</h3>
+                            <p>Join industry expert and alumnus Jane Doe ('05) for an insightful online session.</p>
+                            <a href="#">Register Now &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop"
+                            alt="Mentorship meetup">
+                        <div class="event-content">
+                            <p class="event-date">December 5, 2025</p>
+                            <h3>Student-Alumni Mixer</h3>
+                            <p>Share your career journey and inspire the next generation of leaders.</p>
+                            <a href="#">Become a Mentor &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <section id="success-stories">
+                <div class="container">
+                    <h2>Alumni Success Stories</h2>
+                    <div class="stories-grid">
+
+                        <div class="story-card">
+                            <div class="story-icon"><i class="fas fa-medal"></i></div>
+                            <h3>Alice P.Hales </h3>
+                            <p class="role">CEO of TechInnovate, Class of 2015/p>
+                            <blockquote>
+                                "The alumni network helped me connect with my co-founder and launch our startup."
+                            </blockquote>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Jack Star</h3>
+                            <p class="role">Investment Banker, Class of 2020</p>
+                            <blockquote>
+                                "The mentorship program guided me towards a successful career in finance."
+                            </blockquote>
+                        </div>
+
+                        <div class="story-card">
+                            <div class="story-icon"><i class="fas fa-rocket"></i></div>
+                            <h3>Emma Watson</h3>
+                            <p class="role">Aerospace Engineer, Class of 2021</p>
+                            <blockquote>
+                                "Connecting with alumni in my field opened doors to amazing opportunities at NASA."
+                            </blockquote>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <section id="spotlight">
+            <div class="container spotlight-container">
+                <div class="spotlight-img">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"
+                        alt="Alumni John Smith">
+                </div>
+                <div class="spotlight-text">
+                    <h2>Alumni Spotlight</h2>
+                    <blockquote>"This institution gave me the foundation for my career. The new alumni platform has been
+                        incredible for reconnecting with peers who are now leaders in their fields. It’s a network I
+                        rely on constantly."</blockquote>
+                    <p class="author">Alex Martinez, Class of '12</p>
+                    <p class="author-title">VP of Technology, Innovate Corp.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <h3>Ready to Reconnect?</h3>
+            <p>Create your profile today to unlock the full potential of your alumni network.</p>
+            <a href="#" class="btn">Sign Up Now</a>
+            <div class="social-links" style="margin-top: 2rem;">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook-square"></i></a>
+                <a href="#"><i class="fab fa-twitter-square"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <footer class="footer">
+  <div class="footer-container">
+    
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Events Calendar</a></li>
+        <li><a href="#">Job Board</a></li>
+        <li><a href="#">Mentorship Program</a></li>
+        <li><a href="#">Make a Donation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <ul>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Podcast</a></li>
+        <li><a href="#">Tech Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <ul>
+        <li>999 NextGen University, City, State 321</li>
+        <li><a href="mailto:alumni@university.edu">alumni@university.edu</a></li>
+        <li>(123) 456-7890</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Alumni Nexus. All rights reserved.</p>
+  </div>
+</footer>
+
+
+    <script src="https://kit.fontawesome.com/your-kit-code.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
